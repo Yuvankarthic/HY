@@ -105,16 +105,12 @@ scene.add(particles);
 // --------------------------------------------------------------------
 gsap.registerPlugin(ScrollTrigger);
 
-// Animate opening scene
+// Animate opening scene - appears immediately on load
 gsap.from('.opening-message', {
-    scrollTrigger: {
-        trigger: '#opening-scene',
-        start: 'top center',
-        toggleActions: 'play none none reverse'
-    },
     opacity: 0,
     scale: 0.95,
-    duration: 1.5,
+    duration: 1,
+    delay: 0.3,
     ease: 'power3.out'
 });
 

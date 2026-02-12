@@ -1,0 +1,101 @@
+/* Mobile Optimization - Append to styles.css */
+
+/* Enhanced Mobile Styles for Touch Devices */
+@media (max-width: 768px) {
+    body {
+        font-size: 16px;
+        /* Prevents iOS auto-zoom */
+    }
+
+    .story-section {
+        padding: 2rem 1rem !important;
+        min-height: 100vh;
+    }
+
+    .image-container {
+        margin-bottom: 1.5rem !important;
+    }
+
+    .image-container img {
+        max-width: 100% !important;
+        max-height: 60vh !important;
+        border-radius: 12px !important;
+    }
+
+    .message {
+        padding: 1.5rem 1.5rem !important;
+        font-size: clamp(1.1rem, 4.5vw, 1.4rem) !important;
+        max-width: 95% !important;
+        border-radius: 16px !important;
+    }
+
+    /* Opening scene mobile */
+    #opening-scene {
+        padding: 1.5rem !important;
+    }
+
+    .opening-message {
+        padding: 2rem 1.5rem !important;
+        max-width: 95% !important;
+    }
+
+    .opening-message h1 {
+        font-size: clamp(2rem, 8vw, 3rem) !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .opening-message p {
+        font-size: clamp(1.1rem, 4vw, 1.4rem) !important;
+    }
+
+    .scroll-hint {
+        font-size: 0.9rem !important;
+        margin-top: 2rem !important;
+    }
+
+    /* Final scene mobile */
+    .final-message-container {
+        padding: 0 1rem !important;
+    }
+
+    .final-text {
+        font-size: clamp(1.2rem, 4.5vw, 1.8rem) !important;
+        margin-bottom: 2rem !important;
+    }
+
+    .final-text:first-child p:first-child {
+        font-size: clamp(1.8rem, 7vw, 2.5rem) !important;
+    }
+
+    /* Buttons mobile - larger touch targets */
+    #button-container {
+        margin-top: 2rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1rem !important;
+        width: 100% !important;
+        padding: 0 1rem !important;
+    }
+
+    #button-container button {
+        width: 100% !important;
+        max-width: 300px !important;
+        margin: 0 auto !important;
+        padding: 1.2rem 2rem !important;
+        font-size: 1.1rem !important;
+        min-height: 56px !important;
+    }
+
+    /* Response mobile */
+    #response-container p {
+        width: 95% !important;
+        padding: 2rem 1.5rem !important;
+        font-size: clamp(1.3rem, 5vw, 1.8rem) !important;
+        max-width: 90vw !important;
+    }
+
+    /* Floating hearts smaller on mobile */
+    .floating-heart {
+        font-size: 1.5rem !important;
+    }
+}
