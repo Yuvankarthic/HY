@@ -1,0 +1,374 @@
+/* --- Luxury Valentine Palette --- */
+:root {
+    --c-bg: #faf8f6;
+    /* Soft ivory white */
+    --c-text: #4a4240;
+    /* Warm charcoal gray */
+    --c-text-light: #726b68;
+    /* Lighter warm gray */
+    --c-pink: #f4c6c6;
+    /* Blush pink */
+    --c-pink-soft: #fce8e8;
+    /* Very soft pink */
+    --c-rose: #e5a5a5;
+    /* Rose pink */
+    --c-gold: #d4af7a;
+    /* Champagne gold */
+    --c-gold-light: #f0e6d8;
+    /* Soft gold tint */
+
+    --glow-pink: rgba(244, 198, 198, 0.3);
+    /* Soft pink glow */
+    --glow-gold: rgba(212, 175, 122, 0.2);
+    /* Soft gold glow */
+
+    --font-serif: "Playfair Display", "Georgia", serif;
+    --font-sans: "Lato", "Helvetica Neue", sans-serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--c-bg);
+    color: var(--c-text);
+    overscroll-behavior-y: none;
+    font-family: var(--font-sans);
+}
+
+/* --- Particle Canvas --- */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+/* --- Main Story Container --- */
+#story-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.story-section {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+}
+
+.image-container {
+    position: relative;
+    /* Changed from absolute to keep in flow */
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 3rem;
+    /* Space between image and text */
+}
+
+.image-container img {
+    max-width: 80%;
+    max-height: 70%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+    /* Soft gold border with gradient */
+    border: 3px solid;
+    border-image: linear-gradient(135deg, var(--c-gold-light), var(--c-gold), var(--c-gold-light)) 1;
+    /* Soft warm shadow with pink tint */
+    box-shadow:
+        0 8px 32px rgba(212, 175, 122, 0.15),
+        0 4px 16px rgba(244, 198, 198, 0.1),
+        0 0 0 1px rgba(212, 175, 122, 0.1);
+    /* Soft warm overlay */
+    filter: brightness(1.02) contrast(0.98);
+}
+
+.message {
+    position: relative;
+    /* Stays with the flow */
+    max-width: 600px;
+    text-align: center;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    line-height: 1.6;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--c-text);
+    /* Very subtle warm glow */
+    text-shadow: 0 2px 8px rgba(244, 198, 198, 0.15);
+    z-index: 3;
+    padding: 1.5rem 2rem;
+    /* Soft glassmorphic background */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(252, 232, 232, 0.6));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 122, 0.15);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+}
+
+/* --- Opening Scene Styling --- */
+#opening-scene {
+    height: 100vh;
+    padding: 2rem;
+}
+
+.opening-message {
+    text-align: center;
+    max-width: 800px;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(252, 232, 232, 0.85));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 32px;
+    border: 1px solid rgba(212, 175, 122, 0.25);
+    box-shadow:
+        0 8px 40px rgba(0, 0, 0, 0.06),
+        0 4px 20px rgba(244, 198, 198, 0.15);
+}
+
+.opening-message h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    /* Elegant gradient text */
+    background: linear-gradient(135deg, var(--c-rose), var(--c-pink), var(--c-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.02em;
+}
+
+.opening-message p {
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    line-height: 1.8;
+    color: var(--c-text);
+    margin-bottom: 1.5rem;
+}
+
+.opening-message p:first-of-type {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 600;
+    color: var(--c-rose);
+    margin-bottom: 1rem;
+}
+
+.opening-text {
+    font-style: italic;
+    color: var(--c-text-light);
+}
+
+.scroll-hint {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--c-gold);
+    margin-top: 3rem;
+    opacity: 0.7;
+    animation: gentle-pulse 2s ease-in-out infinite;
+}
+
+@keyframes gentle-pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(5px);
+    }
+}
+
+/* --- Final Scene Styling --- */
+#final-scene {
+    display: flex;
+    flex-direction: column;
+}
+
+.final-message-container {
+    text-align: center;
+    font-family: var(--font-serif);
+    padding: 0 20px;
+}
+
+.final-text {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.7;
+    color: var(--c-text);
+    /* Very soft warm glow */
+    text-shadow: 0 2px 12px rgba(244, 198, 198, 0.12);
+    margin-bottom: 3rem;
+    opacity: 0;
+    /* Hidden by default */
+}
+
+.final-text:first-child p:first-child {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    /* Elegant gradient text for the name */
+    background: linear-gradient(135deg, var(--c-rose), var(--c-pink), var(--c-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.02em;
+}
+
+.final-text:last-child {
+    margin-bottom: 0;
+    color: var(--c-text-light);
+}
+
+#button-container {
+    margin-top: 3rem;
+    opacity: 0;
+    /* Hidden by default */
+}
+
+#button-container button {
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 1.2rem 3rem;
+    margin: 0 1rem;
+    /* Elegant gradient border */
+    border: 2px solid;
+    border-image: linear-gradient(135deg, var(--c-gold), var(--c-rose)) 1;
+    border-radius: 50px;
+    /* Soft gradient background */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(252, 232, 232, 0.7));
+    color: var(--c-text);
+    cursor: pointer;
+    /* Soft shadow */
+    box-shadow:
+        0 4px 20px rgba(244, 198, 198, 0.2),
+        0 2px 8px rgba(212, 175, 122, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#button-container button:hover {
+    /* Warm gradient fill on hover */
+    background: linear-gradient(135deg, var(--c-pink), var(--c-rose));
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 32px rgba(244, 198, 198, 0.3),
+        0 4px 16px rgba(212, 175, 122, 0.2);
+}
+
+#response-container {
+    position: absolute;
+    text-align: center;
+    padding: 0 20px;
+}
+
+#response-container p {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.6;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--c-text);
+    text-shadow: 0 2px 12px rgba(244, 198, 198, 0.15);
+    opacity: 0;
+    scale: 0.9;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 700px;
+    min-width: 300px;
+    padding: 3rem 2.5rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(252, 232, 232, 0.85));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 32px;
+    border: 2px solid rgba(212, 175, 122, 0.3);
+    box-shadow:
+        0 12px 48px rgba(0, 0, 0, 0.08),
+        0 6px 24px rgba(244, 198, 198, 0.2);
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+#yes-response {
+    background: linear-gradient(135deg,
+            rgba(252, 232, 232, 0.98),
+            rgba(255, 240, 243, 0.98));
+    border-color: var(--c-rose);
+}
+
+/* Floating Hearts Animation */
+.floating-heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 2rem;
+    animation: float-up 3s ease-out forwards;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .story-section {
+        padding: 3rem 1.5rem;
+    }
+
+    .image-container {
+        margin-bottom: 2rem;
+    }
+
+    .image-container img {
+        max-width: 95%;
+        max-height: 50vh;
+    }
+
+    .message {
+        padding: 1.5rem 2rem;
+        font-size: clamp(1.1rem, 4vw, 1.5rem);
+    }
+}
