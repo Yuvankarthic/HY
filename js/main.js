@@ -150,9 +150,9 @@ const finalTl = gsap.timeline({
     }
 });
 
-// Staggered reveal of the final message
-finalTl.staggerTo('.final-text', 0.5, { opacity: 1, ease: 'power2.inOut' }, 2)
-    .to('#button-container', { opacity: 1, duration: 1, ease: 'power3.out' }, '-=1');
+// Show final text and buttons immediately (no animation)
+gsap.set('.final-text', { opacity: 1 });
+gsap.set('#button-container', { opacity: 1 });
 
 
 // --- Button Interactivity ---
