@@ -355,11 +355,12 @@ body {
 
 @media (max-width: 768px) {
     .story-section {
-        padding: 3rem 1.5rem;
+        padding: 1.5rem 1rem;
+        min-height: auto;
     }
 
     .image-container {
-        margin-bottom: 2rem;
+        margin-bottom: 1rem;
     }
 
     .image-container img {
